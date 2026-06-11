@@ -20,10 +20,22 @@ export default function JobMatcher({
         Match job
       </button>
       {match && (
-        <div className="match-result">
-          <strong>{match.match_score}% match</strong>
-          <p>{match.summary}</p>
-        </div>
+        <>
+          <div className="match-result">
+            <strong>{match.match_score}% match</strong>
+            <p>{match.summary}</p>
+          </div>
+          {Array.isArray(match.missing_skills) && (
+            <div className="match-missing">
+              <strong>{match.missing_skills.length} missing skill{match.missing_skills.length === 1 ? "" : "s"}</strong>
+              {match.missing_skills.length ? (
+                <p>Consider adding: {match.missing_skills.slice(0, 3).join(", ")}</p>
+              ) : (
+                <p>Your resume already covers the key skills in this job description.</p>
+              )}
+            </div>
+          )}
+        </>
       )}
     </section>
   );
